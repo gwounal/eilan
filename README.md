@@ -53,6 +53,8 @@ Pour produire un exécutable (à lancer sur chaque système cible) :
 npm run dist      # .exe (Windows), .dmg (macOS), .AppImage (Linux)
 ```
 
+Des installeurs prêts à l'emploi sont joints à chaque version, dans l'onglet [Releases](https://github.com/gwounal/eilan/releases). Ils ne sont pas signés : macOS et Windows affichent un avertissement à la première ouverture.
+
 ## Utilisation en bref
 
 1. **Source** : branchez une carte (elle apparaît dans « Médias connectés ») ou déposez un dossier.
