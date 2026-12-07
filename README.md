@@ -38,7 +38,7 @@ feu vert que lorsque tout est identique à la source.
 
 ## Installation
 
-Prérequis : [Node.js](https://nodejs.org) 20 ou plus récent.
+Prérequis : [Node.js](https://nodejs.org) 22.12 ou plus récent. Au premier `npm start`, Electron télécharge son exécutable (une seule fois).
 
 ```bash
 git clone https://github.com/gwounal/eilan.git
@@ -53,7 +53,7 @@ Pour produire un exécutable (à lancer sur chaque système cible) :
 npm run dist      # .exe (Windows), .dmg (macOS), .AppImage (Linux)
 ```
 
-Des installeurs prêts à l'emploi sont joints à chaque version, dans l'onglet [Releases](https://github.com/gwounal/eilan/releases). Ils ne sont pas signés : macOS et Windows affichent un avertissement à la première ouverture.
+Des installeurs prêts à l'emploi sont joints à chaque version, dans l'onglet [Releases](https://github.com/gwounal/eilan/releases). Ils ne sont pas signés : macOS et Windows affichent un avertissement à la première ouverture. Systèmes pris en charge : macOS 13 ou plus récent, Windows 10 ou plus récent, Linux 64 bits.
 
 ## Utilisation en bref
 
