@@ -20,30 +20,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # macOS : par défaut, l'app reçoit une signature « ad hoc » (réglée dans package.json, sans compte Apple).
-      # Si les secrets Apple ci-dessous existent dans le dépôt, elle est signée avec le certificat
-      # Developer ID puis notarisée par Apple : Gatekeeper l'ouvre alors sans aucun avertissement.
-      #   MAC_CERTIFICATE           certificat « Developer ID Application » exporté en .p12, encodé en base64
-      #   MAC_CERTIFICATE_PASSWORD  mot de passe du .p12
-      #   APPLE_ID                  identifiant du compte développeur Apple
-      #   APPLE_APP_SPECIFIC_PASSWORD  mot de passe pour app, créé sur account.apple.com
-      #   APPLE_TEAM_ID             identifiant d'équipe (10 caractères)
+      # macOS : l'app reçoit une signature « ad hoc » (réglée dans package.json, sans compte Apple).
+      # macOS ne la dit plus « endommagée » ; il demande seulement de confirmer l'ouverture la première fois.
       - name: Construire l'installeur
-        shell: bash
-        run: |
-          if [ "$RUNNER_OS" = "macOS" ] && [ -n "$CSC_LINK" ]; then
-            echo "Signature Developer ID et notarisation Apple"
-            npx electron-builder --publish never -c.mac.identity="$APPLE_TEAM_ID" -c.mac.hardenedRuntime=true
-          else
-            unset CSC_LINK CSC_KEY_PASSWORD
-            npx electron-builder --publish never
-          fi
-        env:
-          CSC_LINK: ${{ runner.os == 'macOS' && secrets.MAC_CERTIFICATE || '' }}
-          CSC_KEY_PASSWORD: ${{ runner.os == 'macOS' && secrets.MAC_CERTIFICATE_PASSWORD || '' }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: npx electron-builder --publish never
       - name: Vérifier la signature (macOS)
         if: runner.os == 'macOS'
         run: |
