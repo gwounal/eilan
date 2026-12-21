@@ -1,6 +1,6 @@
 {
   "name": "eilan",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Eilañ : copie de rushs avec vérification par hash et rapport PDF",
   "main": "main.js",
   "scripts": {
@@ -23,7 +23,9 @@
     ],
     "mac": {
       "target": "dmg",
-      "icon": "build/icon-mac.png"
+      "icon": "build/icon-mac.png",
+      "identity": "-",
+      "hardenedRuntime": false
     },
     "win": {
       "target": "nsis",

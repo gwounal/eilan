@@ -53,7 +53,7 @@ Pour produire un exécutable (à lancer sur chaque système cible) :
 npm run dist      # .exe (Windows), .dmg (macOS), .AppImage (Linux)
 ```
 
-Des installeurs prêts à l'emploi sont joints à chaque version, dans l'onglet [Releases](https://github.com/gwounal/eilan/releases). Ils ne sont pas signés : macOS et Windows affichent un avertissement à la première ouverture. Systèmes pris en charge : macOS 13 ou plus récent, Windows 10 ou plus récent, Linux 64 bits.
+Des installeurs prêts à l'emploi sont joints à chaque version, dans l'onglet [Releases](https://github.com/gwounal/eilan/releases). Ils ne sont pas signés par Apple ni par Microsoft : macOS et Windows affichent un avertissement à la première ouverture. Sur macOS, ouvrez une première fois Eilan depuis Applications, puis allez dans Réglages Système › Confidentialité et sécurité et cliquez sur « Ouvrir quand même ». Si macOS indique que l'app est « endommagée » (anciennes versions), lancez `xattr -cr /Applications/Eilan.app` dans le Terminal. Si macOS refuse toujours de l'ouvrir, construisez le dmg sur votre Mac avec `npm run dist` : une app construite localement s'ouvre sans avertissement. Systèmes pris en charge : macOS 13 ou plus récent, Windows 10 ou plus récent, Linux 64 bits.
 
 ## Utilisation en bref
 
