@@ -236,16 +236,26 @@ function resolveSubdir(template, sourceName, vars = {}) {
 }
 
 // ---------- Sélection et analyse ----------
+// Depuis Electron 43, les boîtes de dialogue s'ouvrent par défaut sur Téléchargements :
+// on retient nous-mêmes le dernier dossier parcouru (un pour les sources, un pour les destinations)
+const lastDir = { source: undefined, dest: undefined };
+const rememberDir = (kind, p) => { if (p) lastDir[kind] = path.dirname(p); };
+
 ipcMain.handle('pick-source', async () => {
-  const r = await dialog.showOpenDialog(win, { properties: ['openDirectory'] });
-  return r.canceled ? null : r.filePaths[0];
+  const r = await dialog.showOpenDialog(win, { defaultPath: lastDir.source, properties: ['openDirectory'] });
+  if (r.canceled) return null;
+  rememberDir('source', r.filePaths[0]);
+  return r.filePaths[0];
 });
 
 ipcMain.handle('pick-destinations', async () => {
   const r = await dialog.showOpenDialog(win, {
+    defaultPath: lastDir.dest,
     properties: ['openDirectory', 'multiSelections', 'createDirectory']
   });
-  return r.canceled ? [] : r.filePaths;
+  if (r.canceled) return [];
+  rememberDir('dest', r.filePaths[0]);
+  return r.filePaths;
 });
 
 ipcMain.handle('scan', async (_e, source, onlyVideos) => {
