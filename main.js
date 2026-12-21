@@ -36,9 +36,11 @@ const saveSettings = () => {
 const tr = (k, p) => I18N.t(settings.lang, k, p);
 const presetsDirNow = () => settings.presetsDir || dataDir;
 const settingsInfo = () => ({ ...settings, presetsDirNow: presetsDirNow(), defaultPresetsDir: dataDir, ffmpeg: !!require('./thumbs').findFfmpeg() });
-// macOS : l'option `icon` de la fenêtre est ignorée ; en développement le Dock affiche sinon l'icône d'Electron
-const APP_ICON = path.join(__dirname, 'build', process.platform === 'darwin' ? 'icon-mac.png' : 'icon.png');
-app.whenReady().then(() => { if (process.platform === 'darwin' && app.dock) app.dock.setIcon(APP_ICON); });
+// macOS : l'option `icon` de la fenêtre est ignorée ; en développement le Dock affiche sinon l'icône d'Electron.
+// Le dossier build/ n'est pas copié dans l'app installée : là, l'icône vient de l'installeur.
+const APP_ICON = app.isPackaged ? undefined
+  : path.join(__dirname, 'build', process.platform === 'darwin' ? 'icon-mac.png' : 'icon.png');
+app.whenReady().then(() => { if (APP_ICON && process.platform === 'darwin' && app.dock) app.dock.setIcon(APP_ICON); });
 
 // Thème : suivre le système (défaut), clair ou foncé ; s'applique aussi aux boîtes de dialogue du système
 nativeTheme.themeSource = settings.theme;
